@@ -121,9 +121,6 @@ body.sidebar-collapsed-state #sidebar-chevron {
 
 /* Smooth Renders & Transitions */
 
-}
-}
-
 /* Staggered animations */
 
 /* Custom Scrollbar */
@@ -550,4 +547,173 @@ button:disabled {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+/* Responsive authenticated workspace. Use available workspace width, not screen
+   width, so opening/collapsing the sidebar doesn't crowd cards at any resolution. */
+body.app-shell {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+.app-shell > .sidebar {
+    flex-shrink: 0;
+    height: 100%;
+    min-height: 0;
+}
+.app-shell > main {
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    container: workspace / inline-size;
+}
+.app-shell > main > header { flex-shrink: 0; }
+.app-shell #main-content {
+    width: 100%;
+    max-width: 2080px;
+    margin-inline: auto;
+    min-height: 0;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: clamp(16px, 2.2vw, 48px);
+    scrollbar-gutter: stable;
+}
+#main-content > div, #main-content .grid > *, #main-content .flex-1 { min-width: 0; }
+#main-content :is(h1,h2,h3,h4,p) { overflow-wrap: anywhere; }
+#main-content :is(input,select,textarea) { max-width: 100%; min-width: 0; }
+#main-content .workspace-hero,
+#main-content .workspace-pair,
+#main-content .workspace-budgets,
+#main-content .workspace-goals,
+#main-content .workspace-summary {
+    grid-template-columns: minmax(0,1fr);
+    gap: clamp(12px, 1.4vw, 26px);
+}
+#main-content .workspace-hero > .balance-card { grid-column: auto; min-width: 0; }
+#main-content .balance-card > .relative > .flex:first-child { flex-wrap: wrap; gap: 12px; }
+#main-content .balance-card h2 {
+    font-size: clamp(1.75rem, 3.1cqi, 3.5rem);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+#main-content .balance-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+#main-content .balance-metrics p { overflow-wrap: anywhere; }
+#main-content .balance-metrics .text-lg { font-size: clamp(.875rem,1.45cqi,1.125rem); }
+#main-content .workspace-chart {
+    height: clamp(220px, 23cqi, 440px);
+    position: relative;
+    min-width: 0;
+    width: 100%;
+}
+#main-content .workspace-chart canvas { max-height: 100%; max-width: 100%; }
+#main-content .workspace-chart .skeleton-chart { height: 100%; }
+#main-content .ledger-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+}
+#main-content .ledger-scroll table { min-width: 700px; }
+#main-content .ledger-scroll :is(th,td) { padding-inline: clamp(12px,1.5cqi,24px); }
+#main-content .ledger-scroll td:nth-child(3) span { overflow-wrap: anywhere; min-width: 0; }
+#main-content .ledger-scroll td:nth-child(4) span { white-space: normal; overflow-wrap: anywhere; }
+#main-content .ledger-scroll td:nth-child(3) { width: 40%; }
+#main-content .goal-card { container: goal-card / inline-size; }
+#main-content .goal-card .goal-card-heading { flex-wrap: wrap; gap: 8px; padding-right: 84px; }
+#main-content .goal-card .goal-card-heading > div:first-child { min-width: 0; }
+#main-content .goal-card .goal-card-body { flex-direction: column; gap: 18px; }
+#main-content .goal-card .goal-card-body > .w-full { min-width: 0; }
+@container goal-card (min-width: 360px) {
+    #main-content .goal-card .goal-card-body { flex-direction: row; }
+}
+@container workspace (min-width: 660px) {
+    #main-content .workspace-summary, #main-content .workspace-budgets { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@container workspace (min-width: 880px) {
+    #main-content .workspace-pair, #main-content .workspace-goals { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #main-content .workspace-summary { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@container workspace (min-width: 960px) {
+    #main-content .workspace-hero { grid-template-columns: minmax(0,2fr) minmax(0,1fr); }
+}
+@container workspace (min-width: 1120px) {
+    #main-content .workspace-budgets { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@container workspace (min-width: 1660px) {
+    #main-content .workspace-budgets { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    #main-content .workspace-goals { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    #main-content .workspace-summary > * { padding: 24px; }
+    #main-content .workspace-hero > *, #main-content .workspace-pair > * { padding: clamp(24px,1.8cqi,36px); }
+}
+@container workspace (max-width: 520px) {
+    #main-content .balance-card { padding: 18px; }
+    #main-content .balance-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #main-content .balance-metrics > :last-child { grid-column: 1 / -1; }
+    #main-content .workspace-pair > *, #main-content .workspace-budgets > *, #main-content .workspace-goals > * { padding: 16px; }
+    #main-content .workspace-summary > * { padding: 16px; }
+    #main-content .workspace-summary h3 { font-size: 1.25rem; }
+    #main-content .goal-card .goal-card-heading { padding-right: 0; margin-top: 40px; }
+    #main-content .workspace-chart { height: 240px; }
+    #main-content .ledger-filter { flex-direction: column; }
+    #main-content .ledger-filter select { width: 100%; }
+}
+/* All dialog types fit short screens, including landscape phones and zoomed desktops. */
+.app-shell .modal-overlay, .app-shell #modal-container > .fixed, .app-shell #tutorial-modal {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(12px,2vw,24px);
+    align-items: safe center;
+}
+.app-shell .modal-standard, .app-shell #modal-container > .fixed > div,
+.app-shell #tutorial-modal > div, .app-shell .modal-overlay > .max-w-md {
+    min-width: 0;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 2 * clamp(12px,2vw,24px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.app-shell .modal-standard { width: min(100%,650px); }
+.app-shell .modal-content form, .app-shell .modal-content > .overflow-y-auto { max-height: none; overflow: visible; }
+.app-shell .modal-content :is(input,select,textarea) { min-width: 0; max-width: 100%; }
+.app-shell .modal-content h2 { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width:767px) {
+    .app-shell > .sidebar, .app-shell > .sidebar.sidebar-collapsed {
+        width: min(86vw, 320px);
+        max-width: 100%;
+        height: 100%;
+    }
+    /* A desktop collapse preference must never hide the mobile drawer labels. */
+    .app-shell .sidebar.sidebar-collapsed .sidebar-text,
+    .app-shell .sidebar.sidebar-collapsed .sidebar-section-label,
+    .app-shell .sidebar.sidebar-collapsed .sidebar-streak-row { display: revert; }
+    .app-shell .sidebar.sidebar-collapsed .sidebar-text.flex { display: flex; }
+    .app-shell .sidebar.sidebar-collapsed .sidebar-logo-btn { display: flex; }
+    .app-shell .sidebar.sidebar-collapsed .sidebar-logo-icon { display: none; }
+    .app-shell .sidebar.sidebar-collapsed .sidebar-header { justify-content: flex-start; padding: 0 12px; }
+    .app-shell .sidebar.sidebar-collapsed .nav-btn { justify-content: flex-start; padding-inline: 12px; }
+    .app-shell .sidebar.sidebar-collapsed .sidebar-footer .flex.items-center.gap-2 { flex-direction: row; padding: 12px; }
+    .app-shell .sidebar.sidebar-collapsed .sidebar-footer .w-8 { display: flex; }
+    .app-shell #main-content { padding: 16px 12px max(24px,env(safe-area-inset-bottom)) !important; }
+    .app-shell main > header { padding-top: max(8px,env(safe-area-inset-top)); padding-bottom: 8px; }
+    .app-shell .modal-standard { width: 100%; border-radius: 16px; }
+    .app-shell .modal-content > form, .app-shell .modal-content > .overflow-y-auto { padding: 16px; }
+    .app-shell .modal-content > div:first-child { padding: 16px; }
+    .app-shell .modal-content form :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size: 16px; }
+}
+@media (max-width:424px) {
+    /* Preserve compact inline icons; only primary navigation/actions need large targets. */
+    .app-shell button { min-width: 0; min-height: 0; }
+    .app-shell main > header button, .app-shell .nav-btn, .app-shell .ledger-scroll td:last-child button,
+    .app-shell .modal-content button[type=submit] { min-height: 44px; min-width: 44px; }
+    .app-shell .modal-standard .grid.grid-cols-2 { grid-template-columns: minmax(0,1fr); }
+    .app-shell .modal-standard { padding-inline: 0; }
+    .app-shell .modal-standard.p-8 { padding: 16px; }
+}
+@media (min-width:768px) {
+    .app-shell #sidebar-overlay { display: none; }
 }

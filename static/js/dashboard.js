@@ -220,8 +220,8 @@ const AppDashboard = {
                 </button>
             </div>
             <!-- Row 1: Net Worth Hero + Financial Health -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 slide-up delay-100">
-                <div class="lg:col-span-2 relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-slate-900 dark:bg-slate-900 border border-slate-800 dark:border-slate-700 text-white shadow-2xl hover-card">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 slide-up delay-100 workspace-hero">
+                <div class="lg:col-span-2 balance-card relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-slate-900 dark:bg-slate-900 border border-slate-800 dark:border-slate-700 text-white shadow-2xl hover-card">
                     <div class="absolute top-0 right-0 w-96 h-96 bg-brand-500/30 rounded-full blur-3xl -mr-20 -mt-40 pointer-events-none animate-pulse-slow"></div>
                     <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none"></div>
                     <div class="relative z-10 flex flex-col h-full justify-between">
@@ -238,7 +238,7 @@ const AppDashboard = {
                                 ${(isCashFlow ? calc.cashFlowGrowth : calc.netWorthGrowth) >= 0 ? '+' : ''}${(isCashFlow ? calc.cashFlowGrowth : calc.netWorthGrowth).toFixed(1)}%
                             </div>
                         </div>
-                        <div class="grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
+                        <div class="grid grid-cols-3 gap-4 border-t border-white/10 pt-6 balance-metrics">
                             ${isCashFlow 
                                 ? `<div><p class="text-slate-400 text-xs mb-1">Savings</p><p class="font-semibold text-lg">${this.formatCurrency(calc.current_savings)}</p></div>
                                    <div><p class="text-slate-400 text-xs mb-1">This Month Income</p><p class="font-semibold text-lg">${this.formatCurrency(calc.monthTxIncome)}</p></div>
@@ -313,7 +313,7 @@ const AppDashboard = {
                 </div>
             </div>
             <!-- Row 3: Recent Activity + Active Goals -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 slide-up delay-200">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 workspace-pair slide-up delay-200">
                 <!-- Recent Activity -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover-card">
                     <div class="flex items-center justify-between mb-4">
@@ -353,17 +353,17 @@ const AppDashboard = {
                 </div>
             </div>
             <!-- Row 3: Charts -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 slide-up delay-300">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 workspace-pair slide-up delay-300">
                 <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm hover-card">
                     <h3 class="font-bold text-lg text-slate-900 dark:text-white dark:text-white mb-6">${isCashFlow ? 'Balance Trend' : 'Net Worth Trend'}</h3>
-                    <div class="h-56 relative w-full">
+                    <div class="h-56 relative w-full workspace-chart">
                         <div class="skeleton skeleton-chart absolute inset-0" id="netWorthSkeleton"></div>
                         <canvas id="netWorthChart" data-mode="${isCashFlow ? 'cashflow' : 'networth'}" style="opacity: 0;"></canvas>
                     </div>
                 </div>
                 <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm hover-card">
                     <h3 class="font-bold text-lg text-slate-900 dark:text-white dark:text-white mb-6">${isCashFlow ? 'Spending Breakdown' : 'Expense Breakdown'}</h3>
-                    <div class="h-56 relative w-full flex justify-center">
+                    <div class="h-56 relative w-full workspace-chart flex justify-center">
                         ${hasExpenseData
                             ? `<canvas id="expenseChart" data-mode="${isCashFlow ? 'cashflow' : 'networth'}"></canvas>`
                             : `<div class="flex flex-col items-center justify-center gap-2 text-slate-400 dark:text-slate-500 text-sm text-center">

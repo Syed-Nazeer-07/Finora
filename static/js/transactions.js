@@ -12,7 +12,7 @@ const AppViews = {
                         <i data-lucide="plus" class="w-4 h-4"></i> Add Record
                     </button>
                 </div>
-                <div class="flex flex-col sm:flex-row gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                <div class="flex flex-col sm:flex-row gap-4 ledger-filter bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
                     <div class="relative flex-1">
                         <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"></i>
                         <input id="tx-search-input" type="text" placeholder="Search by description, category, or type…" oninput="App.handleTxSearch(event)" value="${this.escapeHtml(this.state.txSearchQuery)}" autocomplete="off" class="w-full pl-10 pr-8 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm transition-all">
@@ -26,7 +26,7 @@ const AppViews = {
                     </select>
                 </div>
                 <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-sm overflow-hidden w-full">
-                    <div class="overflow-x-auto w-full">
+                    <div class="overflow-x-auto w-full ledger-scroll" tabindex="0" role="region" aria-label="Scrollable transaction ledger">
                         <table class="w-full text-left border-collapse min-w-full">
                             <thead>
                                 <tr class="bg-slate-50/50 dark:bg-slate-800/50 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
@@ -168,7 +168,7 @@ const AppViews = {
                         <i data-lucide="plus" class="w-4 h-4"></i> Create Budget
                     </button>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 workspace-budgets">
                     ${cardsHtml}
                     ${calc.budgetProgress.length === 0 ? `<div class="col-span-full p-12 text-center flex flex-col items-center gap-4 border border-dashed border-slate-300 dark:border-slate-700 rounded-3xl"><i data-lucide="pie-chart" class="w-10 h-10 text-slate-400 dark:text-slate-600"></i><div><p class="font-semibold text-slate-700 dark:text-slate-300 mb-1">No Budgets Yet</p><p class="text-sm text-slate-500 dark:text-slate-400">Create budgets to track spending</p></div></div>` : ''}
                 </div>
@@ -229,20 +229,20 @@ const AppViews = {
                 }
             }
             return `
-                <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col relative group hover-card">
+                <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col relative group hover-card goal-card">
                     ${isComplete ? '<div class="absolute top-0 left-0 w-full h-1.5 bg-emerald-500"></div>' : ''}
                     <div class="absolute top-4 right-4 flex gap-1 z-10">
                         <button aria-label="Edit goal" onclick="App.openModal('saving', ${goal.id})" class="p-2 text-slate-400 hover:text-brand-500 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-500/10 focus:ring-2 focus:ring-brand-500 focus:outline-none transition-colors" title="Edit"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
                         <button aria-label="Delete goal" onclick="App.deleteItem('saving', ${goal.id})" class="p-2 text-slate-400 hover:text-rose-500 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 focus:ring-2 focus:ring-rose-500 focus:outline-none transition-colors" title="Delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                     </div>
-                    <div class="flex justify-between items-start w-full mb-6">
+                    <div class="flex justify-between items-start w-full mb-6 goal-card-heading">
                         <div>
                             <h3 class="font-bold text-xl text-slate-900 mb-1">${this.escapeHtml(goal.name)}</h3>
                             <p class="text-sm text-slate-500 dark:text-slate-400">Target: <span class="font-semibold text-slate-800 dark:text-slate-200">${this.formatCurrency(goal.target)}</span></p>
                         </div>
                         <div class="px-2.5 py-1 text-[10px] font-bold uppercase rounded border ${healthClass}">${healthLabel}</div>
                     </div>
-                    <div class="flex flex-col md:flex-row items-center gap-8 mb-6">
+                    <div class="flex flex-col md:flex-row items-center gap-8 mb-6 goal-card-body">
                         <div class="relative w-32 h-32 shrink-0 rounded-full flex items-center justify-center shadow-inner"
                              style="background: conic-gradient(${isComplete ? '#10b981' : '#4f46e5'} ${percent}%, ${this.state.darkMode ? '#1e293b' : '#f1f5f9'} 0)">
                             <div class="absolute w-[112px] h-[112px] bg-white dark:bg-slate-900 rounded-full flex flex-col items-center justify-center shadow-md border border-slate-100 dark:border-slate-800">
@@ -290,7 +290,7 @@ const AppViews = {
                     <i data-lucide="target" class="w-16 h-16 opacity-40"></i>
                     <p class="text-lg">No goals yet. Create your first goal to get started!</p>
                 </div>
-                ` : `<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">${cardsHtml}</div>`}
+                ` : `<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 workspace-goals">${cardsHtml}</div>`}
             </div>
         `;
     },
@@ -320,7 +320,7 @@ const AppViews = {
                 </div>
                 
                 <!-- Summary Cards -->
-                <div class="grid grid-cols-3 gap-4">
+                <div class="grid grid-cols-3 gap-4 workspace-summary">
                     <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-700">
                         <p class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold mb-1">Active Cost</p>
                         <h3 class="text-2xl font-bold text-slate-900 dark:text-white dark:text-white">${this.formatCurrency(calc.totalInvestmentCost)}</h3>

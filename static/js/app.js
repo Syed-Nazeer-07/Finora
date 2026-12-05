@@ -131,6 +131,7 @@ const App = {
         // Handle window resize for chart responsiveness
         let resizeTimer;
         window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768 && this.state.isMobileMenuOpen) this.closeMobileSidebar();
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(() => {
                 if (this.state.activeTab === 'dashboard' || this.state.activeTab === 'investments') {
@@ -871,7 +872,10 @@ const App = {
         return groups;
     },
     setActiveTab(tab) {
-        if (this.state.activeTab === tab) return;
+        if (this.state.activeTab === tab) {
+            if (this.state.isMobileMenuOpen) this.closeMobileSidebar();
+            return;
+        }
         this.state.activeTab = tab;
         this.renderSidebarMenu();
         if (window.innerWidth < 768) {
@@ -2170,7 +2174,7 @@ const App = {
     async bulkDelete(type, entityName) {
         const count = this.selectedItems[type].length;
         const modal = document.createElement('div');
-        modal.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm';
+        modal.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm modal-overlay';
         modal.innerHTML = `
             <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-md w-full p-6">
                 <div class="flex items-center gap-3 mb-4">
