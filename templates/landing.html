@@ -22,7 +22,7 @@
       }
     } catch (_) { /* keep the default light theme when storage is unavailable */ }
   </script>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}?v=2">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}?v=3">
   <script defer src="{{ url_for('static', filename='js/landing.js') }}"></script>
   <title>Finora — Make sense of your money</title>
 </head>
@@ -62,23 +62,23 @@
             <a class="btn btn-dark btn-large" href="{{ url_for('login_page') }}">Get started <span aria-hidden="true">↗</span></a>
             <a class="btn btn-light btn-large" href="#features">Explore Finora <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="hero-note"><span class="note-star" aria-hidden="true">✳</span> Built for real life, not spreadsheets.</div>
+          <div class="hero-note"><span class="note-star" aria-hidden="true">✓</span> Built for real life, not spreadsheets.</div>
         </div>
         <div class="hero-visual" aria-label="Illustrative Finora dashboard showing sample financial data">
-          <div class="visual-backdrop visual-backdrop-one"></div><div class="visual-backdrop visual-backdrop-two"></div>
+          
           <div class="preview-window">
             <div class="preview-topbar">
               <div class="preview-brand"><img src="{{ url_for('static', filename='branding/logo1.png') }}" alt="" width="25" height="25"><strong>Finora</strong><span class="preview-divider"></span><span>Overview</span></div>
               <div class="preview-avatar" aria-label="Sample profile">JD</div>
             </div>
             <div class="preview-content">
-              <div class="preview-heading"><div><span class="mini-kicker">YOUR FINANCIAL OVERVIEW</span><h2>Good morning, Jordan <span aria-hidden="true">✳</span></h2><p>Here's how things are looking.</p></div><span class="sample-pill">SAMPLE DATA</span></div>
+              <div class="preview-heading"><div><span class="mini-kicker">YOUR FINANCIAL OVERVIEW</span><h2>Good morning, Jordan</h2><p>Here's how things are looking.</p></div><span class="sample-pill">SAMPLE DATA</span></div>
               <div class="period-tabs" role="group" aria-label="Switch illustrative preview period">
                 <button class="period-tab is-active" type="button" data-period="current" aria-pressed="true">This month</button>
                 <button class="period-tab" type="button" data-period="previous" aria-pressed="false">Last month</button>
               </div>
               <div class="kpi-row">
-                <div class="kpi-card kpi-card-feature"><span class="kpi-label">Total balance <span aria-hidden="true">↗</span></span><strong data-metric="balance">₹2,84,750</strong><span class="metric-trend"><span aria-hidden="true">↗</span> <span data-metric="balanceTrend">+8.2%</span> vs last period</span><div class="card-watermark" aria-hidden="true">₹</div></div>
+                <div class="kpi-card kpi-card-feature"><span class="kpi-label">Total balance <span aria-hidden="true">↗</span></span><strong data-metric="balance">₹2,84,750</strong><span class="metric-trend"><span aria-hidden="true">↗</span> <span data-metric="balanceTrend">+8.2%</span> vs last period</span></div>
                 <div class="kpi-card"><span class="kpi-label">Income</span><strong data-metric="income">₹82,400</strong><span class="kpi-hint"><i class="hint-dot green"></i> Money in</span></div>
                 <div class="kpi-card"><span class="kpi-label">Expenses</span><strong data-metric="expenses">₹32,150</strong><span class="kpi-hint"><i class="hint-dot coral"></i> Money out</span></div>
               </div>
@@ -98,15 +98,15 @@
                   </div>
                   <div class="chart-labels" aria-hidden="true"><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
                 </div>
-                <div class="goal-panel"><div class="panel-header"><div><span class="mini-kicker">WORKING TOWARD</span><h3>Travel fund</h3></div><span class="goal-icon" aria-hidden="true">✳</span></div><div class="goal-ring" role="img" aria-label="Sample savings goal 72 percent complete"><div><strong>72%</strong><span>saved</span></div></div><div class="goal-bottom"><strong>Every step counts.</strong><span>₹72,000 of ₹1,00,000</span></div></div>
+                <div class="goal-panel"><div class="panel-header"><div><span class="mini-kicker">WORKING TOWARD</span><h3>Travel fund</h3></div></div><div class="goal-ring" role="img" aria-label="Sample savings goal 72 percent complete"><div><strong>72%</strong><span>saved</span></div></div><div class="goal-bottom"><strong>Every step counts.</strong><span>₹72,000 of ₹1,00,000</span></div></div>
               </div>
             </div>
           </div>
-          <div class="floating-detail"><span class="floating-icon" aria-hidden="true">✓</span><div><strong>Small habits. Big progress.</strong><span>See what your money is doing.</span></div></div>
+          
           <p class="preview-disclaimer">Interactive product illustration · Example figures, not account data</p>
         </div>
       </div>
-      <div class="container hero-bottom"><span>THE WAY FORWARD, MADE CLEARER</span><span class="hero-bottom-pattern" aria-hidden="true">✳ &nbsp; ✳ &nbsp; ✳</span><span>FINORA / PERSONAL FINANCE</span></div>
+      <div class="container hero-bottom"><span>THE WAY FORWARD, MADE CLEARER</span><span>FINORA / PERSONAL FINANCE</span></div>
     </section>
 
     <section class="value-strip" aria-label="Finora highlights"><div class="container value-items"><span>TRACK WHAT MATTERS</span><i></i><span>PLAN WITH PURPOSE</span><i></i><span>SEE THE FULL PICTURE</span><i></i><span>GROW AT YOUR PACE</span></div></section>
@@ -120,10 +120,10 @@
             <div class="feature-number">01 / UNDERSTAND</div><div class="feature-illustration overview-art" aria-hidden="true"><div class="overview-art-top"><span>Spending by category</span><span>THIS MONTH</span></div><div class="donut-art"><span class="donut-center"><strong>₹32.1k</strong><small>Total spending</small></span></div><div class="art-legend"><span><i class="leg leg-one"></i>Essentials</span><span><i class="leg leg-two"></i>Lifestyle</span><span><i class="leg leg-three"></i>Other</span></div></div><h3>Know where it all goes.</h3><p>Organize transactions, browse spending patterns, and make informed choices without digging through endless numbers.</p>
           </article>
           <article class="feature-card">
-            <div class="feature-number">02 / PLAN</div><div class="feature-illustration budget-art" aria-hidden="true"><div class="budget-art-head"><span>Monthly budget</span><strong>78%</strong></div><div class="budget-track"><span></span></div><div class="budget-art-foot"><span>₹15,600 used</span><span>₹20,000 limit</span></div><div class="budget-art-status"><span>✳</span> Keep your plans in view.</div></div><h3>Give every plan a place.</h3><p>Set spending boundaries and see your progress toward the goals that matter most.</p>
+            <div class="feature-number">02 / PLAN</div><div class="feature-illustration budget-art" aria-hidden="true"><div class="budget-art-head"><span>Monthly budget</span><strong>78%</strong></div><div class="budget-track"><span></span></div><div class="budget-art-foot"><span>₹15,600 used</span><span>₹20,000 limit</span></div><div class="budget-art-status"><span aria-hidden="true">✓</span> Keep your plans in view.</div></div><h3>Give every plan a place.</h3><p>Set spending boundaries and see your progress toward the goals that matter most.</p>
           </article>
           <article class="feature-card">
-            <div class="feature-number">03 / GROW</div><div class="feature-illustration growth-art" aria-hidden="true"><span>YOUR PROGRESS</span><svg viewBox="0 0 320 130" role="presentation" focusable="false"><defs><linearGradient id="growthFade" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#60a5fa" stop-opacity=".55"/><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/></linearGradient></defs><path d="M0 118 C50 115,62 95,100 99 S164 79,195 81 S261 34,320 17 L320 130 L0 130Z" fill="url(#growthFade)"/><path d="M0 118 C50 115,62 95,100 99 S164 79,195 81 S261 34,320 17" stroke="#2563eb" fill="none" stroke-width="4" stroke-linecap="round"/><circle cx="320" cy="17" r="7" fill="#2563eb" stroke="#eff6ff" stroke-width="6"/></svg></div><h3>See the bigger picture.</h3><p>Follow savings goals, investments, and financial trends from the same workspace.</p>
+            <div class="feature-number">03 / GROW</div><div class="feature-illustration growth-art" aria-hidden="true"><span>YOUR PROGRESS</span><svg viewBox="0 0 320 130" role="presentation" focusable="false"><defs><linearGradient id="growthFade" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#94a3b8" stop-opacity=".55"/><stop offset="100%" stop-color="#94a3b8" stop-opacity="0"/></linearGradient></defs><path d="M0 118 C50 115,62 95,100 99 S164 79,195 81 S261 34,320 17 L320 130 L0 130Z" fill="url(#growthFade)"/><path d="M0 118 C50 115,62 95,100 99 S164 79,195 81 S261 34,320 17" stroke="#52677e" fill="none" stroke-width="4" stroke-linecap="round"/><circle cx="320" cy="17" r="7" fill="#52677e" stroke="#f1f5f9" stroke-width="6"/></svg></div><h3>See the bigger picture.</h3><p>Follow savings goals, investments, and financial trends from the same workspace.</p>
           </article>
         </div>
         <p class="art-note">Illustrations use sample numbers to demonstrate the interface.</p>
@@ -143,7 +143,7 @@
 
     <section class="section approach-section" id="principles" aria-labelledby="approach-title">
       <div class="container approach-grid">
-        <div class="approach-statement"><span class="section-kicker">03 / THE APPROACH</span><h2 id="approach-title">Less clutter.<br>More <em>control.</em></h2><p>Finora is built around a simple idea: understanding your own financial picture should feel straightforward.</p><div class="approach-seal"><span aria-hidden="true">✳</span> YOUR SPACE. YOUR PACE.</div></div>
+        <div class="approach-statement"><span class="section-kicker">03 / THE APPROACH</span><h2 id="approach-title">Less clutter.<br>More <em>control.</em></h2><p>Finora is built around a simple idea: understanding your own financial picture should feel straightforward.</p><div class="approach-seal">YOUR SPACE. YOUR PACE.</div></div>
         <div class="approach-points"><article><span class="point-icon">01</span><div><h3>A place for the details</h3><p>Transactions, budgets, goals, and insights belong together, not scattered across tabs and spreadsheets.</p></div></article><article><span class="point-icon">02</span><div><h3>Useful, not overwhelming</h3><p>Thoughtful summaries put the numbers you care about in focus, with room to explore more.</p></div></article><article><span class="point-icon">03</span><div><h3>Clear boundaries</h3><p>Finora is a tracker and planning workspace. It doesn't connect to banks, transfer money, or trade on your behalf.</p></div></article></div>
       </div>
     </section>
@@ -155,7 +155,7 @@
       <details><summary>Is this financial or investment advice?<span aria-hidden="true">+</span></summary><p>No. Finora helps you organize and review your own information; its charts and summaries aren't professional financial advice.</p></details>
     </div></div></section>
 
-    <section class="closing"><div class="container closing-inner"><div><span class="closing-kicker">IT STARTS WITH UNDERSTANDING.</span><h2>Good things grow<br>from <em>clearer thinking.</em></h2><p>Make a little more sense of your money, starting today.</p><a class="btn btn-lime btn-large" href="{{ url_for('login_page') }}">Open Finora <span aria-hidden="true">↗</span></a></div><div class="closing-orb" aria-hidden="true"><div class="orb-inner"><img src="{{ url_for('static', filename='branding/logo1.png') }}" alt="" width="240" height="240" loading="lazy"></div><div class="orb-orbit"></div></div></div></section>
+    <section class="closing"><div class="container closing-inner"><div><span class="closing-kicker">IT STARTS WITH UNDERSTANDING.</span><h2>Good things grow<br>from <em>clearer thinking.</em></h2><p>Make a little more sense of your money, starting today.</p><a class="btn btn-lime btn-large" href="{{ url_for('login_page') }}">Open Finora <span aria-hidden="true">↗</span></a></div></div></section>
   </main>
   <footer class="footer"><div class="container footer-inner"><a class="wordmark" href="#top" aria-label="Back to top"><img src="{{ url_for('static', filename='branding/logo1.png') }}" alt="" width="32" height="32"><span>Finora</span></a><p>Make sense of your money.</p><div class="footer-links"><a href="#features">Features</a><a href="{{ url_for('login_page') }}">Sign in</a><a href="https://github.com/Syed-Nazeer-07/Finora" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><span class="copyright">© 2026 Finora · Built by Syed Nazeer S</span></div></footer>
 </body>
