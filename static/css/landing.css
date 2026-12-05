@@ -190,7 +190,7 @@ h1,h2,h3,p{margin-top:0}.hero h1{font-size:clamp(62px,6.3vw,99px);letter-spacing
 .section-heading p,.workflow-intro>p,.approach-statement>p{font-size:clamp(15px,1.1vw,18px);max-width:520px}
 .feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.5vw,26px)}
 .feature-card{min-width:0;min-height:0;padding:clamp(18px,2vw,34px)}
-.feature-illustration{height:clamp(225px,18vw,300px)}
+.feature-illustration{height:clamp(254px,18vw,300px)}
 .feature-card h3{font-size:clamp(21px,1.55vw,28px)}
 .feature-card p,.step p,.approach-points p,.faq-list p{font-size:clamp(14px,.95vw,16px);line-height:1.75}
 .art-legend{flex-wrap:wrap;justify-content:center;gap:6px 12px}
@@ -220,7 +220,7 @@ h1,h2,h3,p{margin-top:0}.hero h1{font-size:clamp(62px,6.3vw,99px);letter-spacing
   .kpi-card{padding:10px;min-height:100px}
   .kpi-card strong,.kpi-card-feature strong{font-size:clamp(14px,1.65vw,21px)}
   .chart-panel,.goal-panel{padding:12px}
-  .feature-illustration{height:230px}
+  .feature-illustration{height:254px}
   .nav-links{gap:22px}
 }
 @media(max-width:1000px){
