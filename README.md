@@ -1,59 +1,42 @@
 <div align="center">
+  <img src="static/branding/finora-mark.svg" width="72" alt="Finora logo" />
 
-<img src="static/branding/logo1.png" alt="Finora" width="84" />
-
-# Finora
-
-### Make sense of your money.
-
-A personal finance workspace for tracking spending, planning budgets, managing savings goals, and understanding your financial picture — all in one place.
-
-<br>
-
-[![Launch Finora](https://img.shields.io/badge/Launch_Finora-0F766E?style=for-the-badge&logo=vercel&logoColor=white)](https://finora-syed-nazeer-ss-projects.vercel.app)
-
-<br><br>
-
-**Python** · **Flask** · **PostgreSQL** · **SQLAlchemy** · **JavaScript** · **Tailwind CSS**
-
-<br>
-
-[Overview](#overview) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Local setup](#local-setup) &nbsp;·&nbsp; [Deployment](#deployment)
-
+  <h1>Finora</h1>
+  <p><strong>A personal finance workspace for everyday planning.</strong></p>
+  <p>Track spending, budgets, savings goals and investment records in one account-scoped dashboard.</p>
+  <p><a href="https://finora-syed-nazeer-ss-projects.vercel.app">Live application</a> &nbsp;·&nbsp; <a href="#local-setup">Local setup</a> &nbsp;·&nbsp; <a href="#architecture">Architecture</a> &nbsp;·&nbsp; <a href="#testing">Testing</a></p>
+  <p><sub>Python · Flask · PostgreSQL · SQLAlchemy · JavaScript</sub></p>
 </div>
 
 ---
 
 ## Overview
 
-**Finora turns everyday financial activity into a clearer view of where your money goes and how your goals are progressing.**
+Finora helps users record everyday financial activity, plan budgets and follow progress toward savings targets. The project began as a **Harvard CS50x final project** and grew into a full-stack application with authentication, relational data modeling, interactive reporting and cloud deployment.
 
-Transactions, budgets, savings goals, investment records, and financial summaries live in one responsive application. The interface emphasizes useful information and straightforward workflows rather than overwhelming users with disconnected metrics.
-
-Built with **Flask and vanilla JavaScript**, Finora is a full-stack project created for **Harvard's CS50x final project** and expanded with authentication, relational data modeling, interactive reporting, and cloud deployment.
+| Record | Plan | Understand |
+| --- | --- | --- |
+| Log income, expenses and investment records | Create category budgets and savings targets | Review balances, spending patterns and cash flow |
 
 ## Features
 
-| | |
+| Area | Functionality |
 | --- | --- |
-| **Financial dashboard** | Explore income, expenses, balances, budget usage, goals, and financial summaries from one view. |
-| **Transactions** | Add, edit, remove, search, and categorize financial activity. |
-| **Budget management** | Set category spending limits and compare planned amounts against recorded expenses. |
-| **Savings goals** | Define targets, track contributions, and see progress over time. |
-| **Investment portfolio** | Record investments and track their contribution to your financial position. |
-| **Insights & reporting** | Review spending patterns, cash flow, and financial health indicators with interactive charts. |
-| **Account management** | Manage your profile and settings with authenticated, account-scoped financial records. |
-| **Data export** | Export transaction and financial data using dedicated application endpoints. |
+| Dashboard | Income, expenses, balances, budget usage and goal progress |
+| Transactions | Create, edit, delete, search and categorize activity |
+| Budgets | Compare category spending against user-defined limits |
+| Savings | Record contributions and track targets |
+| Investments | Maintain investment records and their contribution to the financial overview |
+| Reporting | Interactive charts, spending patterns, cash flow and data export |
+| Account | Profile settings, authenticated records, email verification and optional Google sign-in |
 
-### The workflow
+> Finora is a tracking and planning tool. It does not connect directly to bank accounts, move money or execute trades. Financial insights are informational.
 
-**01 — Record.** Add income, expenses, and investment activity as they happen.
+## Engineering highlights
 
-**02 — Plan.** Create category budgets and savings targets that reflect your priorities.
-
-**03 — Understand.** Use the dashboard and visual summaries to see patterns and measure progress.
-
-> Finora is a finance **tracking and planning** tool. It does not link directly to bank accounts, move money, or execute trades.
+- **Full-stack Flask:** server-rendered Jinja pages with vanilla JavaScript interactions, rather than a separate React application.
+- **Relational persistence:** SQLAlchemy models with SQLite for local development and PostgreSQL for durable hosted records.
+- **Account isolation:** authenticated financial operations, backend input validation and session-based access.
 
 ## Architecture
 
@@ -102,8 +85,6 @@ Finora/
 │   └── branding/          Visual identity
 └── tests/                 Backend and frontend tests
 ```
-
-The frontend is built with **vanilla JavaScript**, not a separate React/Vite application.
 
 ## Local setup
 
@@ -199,16 +180,4 @@ These commands run the automated test suites locally; they are not a substitute 
 
 ## Project background
 
-Finora began as a **CS50x Final Project** and grew into a broader exercise in full-stack engineering: application architecture, database relationships, financial calculations, login flows, interactive interfaces, and cloud hosting.
-
-Future development may include recurring transactions, richer historical reporting, accessibility refinements, and expanded automated checks.
-
----
-
-<div align="center">
-
-**Finora** · Built by [Syed Nazeer S](https://github.com/Syed-Nazeer-07)
-
-<sub>Personal finance made clearer. Financial insights are informational and are not professional financial, tax, or investment advice.</sub>
-
-</div>
+Built by [Syed Nazeer S](https://github.com/Syed-Nazeer-07) as a CS50x final project, then expanded to practice full-stack engineering. Further work may include recurring transactions, historical reporting, accessibility refinements and automated checks.
