@@ -2,21 +2,25 @@
   <img src="static/branding/finora-mark.svg" width="72" alt="Finora logo" />
 
   <h1>Finora</h1>
-  <p><strong>A personal finance workspace for everyday planning.</strong></p>
+  <p><strong>See how everyday spending affects your budget and savings goals.</strong></p>
   <p>Track spending, budgets, savings goals and investment records in one account-scoped dashboard.</p>
-  <p><a href="https://finora-syed-nazeer-ss-projects.vercel.app">Live application</a> &nbsp;·&nbsp; <a href="#local-setup">Local setup</a> &nbsp;·&nbsp; <a href="#architecture">Architecture</a> &nbsp;·&nbsp; <a href="#testing">Testing</a></p>
+  <p><a href="https://finora-nine-puce.vercel.app">Live application</a> &nbsp;·&nbsp; <a href="#local-setup">Local setup</a> &nbsp;·&nbsp; <a href="#architecture">Architecture</a> &nbsp;·&nbsp; <a href="#testing">Testing</a></p>
   <p><sub>Python · Flask · PostgreSQL · SQLAlchemy · JavaScript</sub></p>
 </div>
 
 ---
 
-## Overview
+## From CS50x to a full-stack application
 
 Finora helps users record everyday financial activity, plan budgets and follow progress toward savings targets. The project began as a **Harvard CS50x final project** and grew into a full-stack application with authentication, relational data modeling, interactive reporting and cloud deployment.
 
 | Record | Plan | Understand |
 | --- | --- | --- |
 | Log income, expenses and investment records | Create category budgets and savings targets | Review balances, spending patterns and cash flow |
+
+### Try a sample budget
+
+Use fictional amounts in a test account. Set a monthly food budget of 3,000, record two expenses of 450 and 300, then check that the total is 750. Edit the second expense to 200 and check that spending falls to 650. This tests the connection between the transaction list, budget and dashboard.
 
 ## Features
 
